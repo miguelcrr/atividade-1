@@ -1,0 +1,38 @@
+lista_nome=[]
+lista_idade=[]
+lista_altura=[]
+lista_peso=[]
+lista_imc=[]
+contagem=0
+while True:
+    nome=input('Digite seu nome: ')
+    lista_nome.append(nome)
+    idade=int(input('Digite sua idade: '))
+    lista_idade.append(idade)
+    altura=float(input('Digite sua altura: '))
+    lista_altura.append(altura)
+    peso=float(input('Digite seu peso: '))
+    lista_peso.append(peso)
+    imc=peso/(altura*altura)
+    if imc < 16:
+        lista_imc.append('Baixo peso Grau I')
+    elif imc < 16.99:
+        lista_imc.append('Baixo peso Grau II')
+    elif imc < 18.49:
+        lista_imc.append('Baixo peso Grau III')
+    elif imc < 24.99:
+        lista_imc.append('Peso adequado')
+    elif imc < 29.99:
+        lista_imc.append('Sobrepeso')
+    elif imc < 34.99:
+        lista_imc.append('Obesidade grau I')
+    elif imc < 39.99:
+       lista_imc.append('Obesidade grau II')
+    else:
+        lista_imc.append('Obesidade grau III')
+    contagem+=1
+    loop=input('Continuar perguntando? S/N: ').upper()
+    if loop=='N':
+        break
+for i in range(contagem):
+    print(lista_nome[i],'-',lista_idade[i],'anos -',lista_altura[i],'metros -',lista_peso[i],'kg -',lista_imc[i])
